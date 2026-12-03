@@ -65,7 +65,7 @@ button{width:100%;padding:14px;background:#EA580C;color:white;border:none;border
 <h2>💰 My Earnings</h2>
 <h1 style="font-size:32px">₦25,000</h1>
 <p>Total Earned</p>
-Referral Link: <a href="https://favouruzodinmma-blip.github.io/doggedfavour">favouruzodinmma-blip.github.io/doggedfavour</a></p><p><button onclick="navigator.clipboard.writeText('https://favouruzodinmma-blip.github.io/doggedfavour');alert('Link Copied! Share it now!')">📋 Copy Referral Link</button></p>
+Referral Link: <a id="myRefLink" href="https://favouruzodinmma-blip.github.io/doggedfavour">Loading your link...</a></p><p><button id="myCopyBtn">📋 Copy My Referral Link</button></p><p id="refInfo" style="font-size:13px;color:green;"></p><script>let myName = localStorage.getItem('username') || localStorage.getItem('userName') || localStorage.getItem('name') || 'Favour'; myName = myName.replace(/[^a-zA-Z0-9]/g,''); if(!myName) myName='Favour'; let myLink = 'https://favouruzodinmma-blip.github.io/doggedfavour/?ref=' + myName; document.getElementById('myRefLink').href = myLink; document.getElementById('myRefLink').textContent = myLink.replace('https://',''); document.getElementById('myCopyBtn').onclick = function(){ navigator.clipboard.writeText(myLink); alert('Your personal link copied! Share it!'); }; let inviter = localStorage.getItem('myReferrer'); if(inviter){ document.getElementById('refInfo').textContent = 'You were invited by: ' + inviter; }</script>
 <button style="margin-top:12px">Withdraw Earnings</button>
 </div>
 
