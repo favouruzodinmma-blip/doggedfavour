@@ -98,5 +98,10 @@ btn.classList.add('active');
 function logout(){localStorage.clear();location.reload();}
 showDash();
 </script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const ref = params.get('ref');
+if(ref){ localStorage.setItem('myReferrer', ref); }
+</script>
 </body>
 </html>
