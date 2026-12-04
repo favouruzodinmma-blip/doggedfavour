@@ -44,5 +44,43 @@ footer { background: #111; color: white; padding: 20px; }
   <p>© 2026 Doggedfavour - The Coach Favour Verse</p>
   <p>Dogged. Favoured. Winning.</p>
 </footer>
+<section style="background:#FFF3E0">
+<h2>📝 Place Order Here</h2>
+<form id="orderForm">
+<input id="custName" placeholder="Your Name" required style="width:100%;padding:12px;margin:5px 0">
+<input id="custPhone" placeholder="Your WhatsApp Number" required style="width:100%;padding:12px;margin:5px 0">
+<textarea id="custItem" placeholder="What do you want from China?" required style="width:100%;padding:12px;margin:5px 0"></textarea>
+<button type="submit" style="background:#F97300;color:white;padding:14px;width:100%;border:none;font-weight:bold">SEND ORDER</button>
+</form>
+<p id="orderMsg"></p>
+</section>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_APIKEY_FROM_FIREBASE_HERE",
+  authDomain: "doggedfavour.firebaseapp.com",
+  projectId: "doggedfavour",
+  storageBucket: "doggedfavour.firebasestorage.app",
+  messagingSenderId: "PASTE_YOUR_SENDER_ID_HERE",
+  appId: "PASTE_YOUR_APP_ID_HERE"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+document.getElementById("orderForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const name = document.getElementById("custName").value;
+  const phone = document.getElementById("custPhone").value;
+  const item = document.getElementById("custItem").value;
+  try{
+    await addDoc(collection(db, "orders"), { name, phone, item, createdAt: new Date(), status: "new" });
+    document.getElementById("orderMsg").innerText = "✅ Order saved! Opening WhatsApp...";
+    window.open("https://wa.me/2349067339108?text=" + encodeURIComponent("Hello Coach Favour, I want to order: " + item + " My name: " + name), "_blank");
+  }catch(err){ alert("Error saving: " + err.message); }
+});
+</script>
 </body>
 </html>
